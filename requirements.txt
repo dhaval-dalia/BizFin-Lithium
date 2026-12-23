@@ -1,0 +1,7 @@
+pandas
+numpy
+psycopg2-binary
+gspread
+google-auth
+nbconvert
+jupyter
