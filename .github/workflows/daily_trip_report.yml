@@ -26,11 +26,11 @@ jobs:
 
       - name: Verify Secrets Before Execution
         env:
-          DB_TRIPS_PASS: ${{ secrets.DB_TRIPS_PASS ***REMOVED******REMOVED***
-          DB_MASTER_PASS: ${{ secrets.DB_MASTER_PASS ***REMOVED******REMOVED***
-          DB_POSTGRES_PASS: ${{ secrets.DB_POSTGRES_PASS ***REMOVED******REMOVED***
-          DB_UBER_PASS: ${{ secrets.DB_UBER_PASS ***REMOVED******REMOVED***
-          GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS ***REMOVED******REMOVED***
+          DB_TRIPS_PASS: ${{ secrets.DB_TRIPS_PASS }}
+          DB_MASTER_PASS: ${{ secrets.DB_MASTER_PASS }}
+          DB_POSTGRES_PASS: ${{ secrets.DB_POSTGRES_PASS }}
+          DB_UBER_PASS: ${{ secrets.DB_UBER_PASS }}
+          GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
         run: |
           python -c '
           import os, json
@@ -39,8 +39,8 @@ jobs:
           secrets = ["DB_TRIPS_PASS", "DB_MASTER_PASS", "DB_POSTGRES_PASS", "DB_UBER_PASS", "GOOGLE_CREDENTIALS"]
           for name in secrets:
               val = os.getenv(name, "")
-              assert len(val) > 0, f"ERROR: {name***REMOVED*** is empty or missing!"
-              print(f"{name***REMOVED***: Loaded successfully (Length: {len(val)***REMOVED*** chars)")
+              assert len(val) > 0, f"ERROR: {name} is empty or missing!"
+              print(f"{name}: Loaded successfully (Length: {len(val)} chars)")
 
           # 2. Verify GOOGLE_CREDENTIALS is valid JSON and check service account email
           creds = json.loads(os.environ["GOOGLE_CREDENTIALS"])
@@ -49,9 +49,9 @@ jobs:
 
       - name: Execute Colab Notebook
         env:
-          DB_TRIPS_PASS: ${{ secrets.DB_TRIPS_PASS ***REMOVED******REMOVED***
-          DB_MASTER_PASS: ${{ secrets.DB_MASTER_PASS ***REMOVED******REMOVED***
-          DB_POSTGRES_PASS: ${{ secrets.DB_POSTGRES_PASS ***REMOVED******REMOVED***
-          DB_UBER_PASS: ${{ secrets.DB_UBER_PASS ***REMOVED******REMOVED***
-          GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS ***REMOVED******REMOVED***
-        run: jupyter nbconvert --to notebook --execute --inplace "Trip_report_CET+_ice_+w_uber_||_VSM.ipynb"
+          DB_TRIPS_PASS: ${{ secrets.DB_TRIPS_PASS }}
+          DB_MASTER_PASS: ${{ secrets.DB_MASTER_PASS }}
+          DB_POSTGRES_PASS: ${{ secrets.DB_POSTGRES_PASS }}
+          DB_UBER_PASS: ${{ secrets.DB_UBER_PASS }}
+          GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
+        run: jupyter nbconvert --to notebook --execute --inplace "Trip_report_CET+ice+w_uber_VSM.ipynb"
